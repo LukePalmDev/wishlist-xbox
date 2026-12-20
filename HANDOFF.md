@@ -9,3 +9,5 @@
 Fonte PDF del Desktop del 20/12/2026, non pubblicato. Prezzi condizionati separati da prezzo pubblico. Per i titoli duplicati scegliere la versione Xbox e le edizioni esatte; Metro selezionato compatibile One. Il PDF non indica date individuali, quindi ordine recenti = ordine esportazione. Nessuna credenziale. Prima del passaggio ad altro agente aggiornare questa sezione e verificare test.
 
 20 dicembre: il dispatch iniziale in parallelo al push ha avuto un non-fast-forward; il run push è riuscito. Checkout dei run futuri sempre sulla main corrente. Nessun dominio personalizzato ancora configurato.
+
+UI: su richiesta di Luke (20 dicembre) rimossi spiegazioni a piè pagina, timestamp e intestazioni prezzi; contatore solo numerico; storico con «Min.»; controlli e dati invariati.

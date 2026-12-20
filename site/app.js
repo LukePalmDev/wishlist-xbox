@@ -9,7 +9,7 @@ let games=[];
 function render(){
  const query=normalize($('query').value.trim()), alpha=$('sort').value==='alpha';
  const list=games.filter(g=>normalize(g.title).includes(query)).sort(alpha?(a,b)=>a.title.localeCompare(b.title,'it'):(a,b)=>b.added_order-a.added_order);
- $('count').textContent=list.length+' / '+games.length+' TITOLI';
+ $('count').textContent=String(list.length);
  $('empty').hidden=list.length>0;
  $('games').replaceChildren(...list.map(g=>{
   const box=el('details','game'); const row=el('summary','summary');
@@ -22,9 +22,9 @@ function render(){
   const detail=el('div','detail');const link=el('a',null,'Apri nello Store Xbox ↗');link.href=g.url;link.target='_blank';link.rel='noopener noreferrer';detail.append(link);
   const scroll=el('div','history-scroll'); const table=el('table');const thead=el('thead'), head=el('tr');for(const txt of ['Data','Listino','Vendita','%'])head.append(el('th',null,txt));thead.append(head);table.append(thead);const body=el('tbody');
   for(const h of [...g.history].reverse()){const tr=el('tr');for(const text of [h.date.split('-').reverse().join('/'),fmt(h.base),fmt(h.sale),pct(h.sale,h.base)])tr.append(el('td',null,text));body.append(tr);}table.append(body);scroll.append(table);detail.append(scroll);
-  const vals=g.history.filter(h=>h.status==='ok'&&h.sale!==null).map(h=>h.sale);if(vals.length)detail.append(el('p',null,'Minimo osservato: '+fmt(Math.min(...vals))));
+  const vals=g.history.filter(h=>h.status==='ok'&&h.sale!==null).map(h=>h.sale);if(vals.length)detail.append(el('p',null,'Min. '+fmt(Math.min(...vals))));
   box.append(detail);return box;
  }));
 }
 $('query').addEventListener('input',render);$('sort').addEventListener('change',render);
-fetch('prices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{games=data.games;const stamp=new Date(data.checked_at);$('status').textContent=games.length+' titoli · Ultimo controllo '+new Intl.DateTimeFormat('it-IT',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Rome'}).format(stamp);render();}).catch(()=>{$('status').textContent='Prezzi non caricati. Riprova aggiornando la pagina.';});
+fetch('prices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{games=data.games;$('status').hidden=true;render();}).catch(()=>{$('status').hidden=false;$('status').textContent='Prezzi non caricati. Riprova aggiornando la pagina.';});
